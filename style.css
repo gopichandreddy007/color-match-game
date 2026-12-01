@@ -201,3 +201,67 @@ body {
   outline: 3px solid #fff;
   outline-offset: 2px;
 }
+
+/* ---------- round result ---------- */
+.result {
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 18px;
+  animation: pop 0.25s ease-out;
+}
+
+.result[hidden] {
+  display: none;
+}
+
+.result-score {
+  font-size: 46px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.result-score small {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.result-verdict {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.result-values {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.result-values code {
+  color: var(--text);
+  font-family: Consolas, monospace;
+}
+
+/* sliders can't be moved while the result is shown */
+.sliders.locked {
+  opacity: 0.5;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
