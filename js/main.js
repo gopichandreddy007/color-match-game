@@ -155,3 +155,12 @@ $('share').addEventListener('click', async () => {
   }
   setTimeout(() => (button.textContent = '📋 Copy result'), 2000)
 })
+
+// keyboard: Enter locks in / goes to the next round, even while a slider has focus.
+// (the sliders themselves already move with the arrow keys)
+window.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.target.tagName === 'BUTTON' || e.target.tagName === 'TEXTAREA') return
+  if (game.phase === 'finished') return
+  e.preventDefault()
+  actionBtn.click()
+})
