@@ -455,3 +455,26 @@ kbd {
 .game.finished .hint {
   display: none;
 }
+
+/* the keyboard tip is no use on touch screens */
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .top h1 {
+    font-size: 28px;
+  }
+
+  .summary-buttons .btn {
+    padding: 13px 8px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .summary-total {
+    font-size: 46px;
+  }
+}
