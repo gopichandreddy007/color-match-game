@@ -402,3 +402,37 @@ body {
   font-weight: 800;
   color: var(--muted);
 }
+
+.summary-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn.secondary {
+  background: #2a2d38;
+  color: var(--text);
+}
+
+.btn.secondary:hover {
+  background: #343846;
+}
+
+/* shown when the browser doesn't allow copying, so the text can be copied by hand */
+.share-text {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #111318;
+  color: var(--text);
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  resize: none;
+  text-align: center;
+}
+
+.share-text[hidden] {
+  display: none;
+}

@@ -54,6 +54,15 @@ export function maxScore(game) {
   return game.targets.length * 100
 }
 
+// a short text to share, like:
+// ChromaMix (Normal) 412/500
+// 🟩🟩🟨🟩🟥
+export function shareText(game, mode) {
+  const squares = game.results.map((r) => (r.score >= 85 ? '🟩' : r.score >= 60 ? '🟨' : '🟥')).join('')
+  const modeName = mode === 'blind' ? 'Blind' : 'Normal'
+  return `ChromaMix (${modeName}) ${totalScore(game)}/${maxScore(game)}\n${squares}`
+}
+
 export function isLastRound(game) {
   return game.index === game.targets.length - 1
 }

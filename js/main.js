@@ -1,6 +1,6 @@
 import { toCss } from './color.js'
 import { loadBest, saveIfBest } from './best.js'
-import { createGame, currentTarget, totalScore, maxScore, submitGuess, nextRound, verdict, isLastRound } from './game.js'
+import { createGame, currentTarget, totalScore, maxScore, submitGuess, nextRound, verdict, isLastRound, shareText } from './game.js'
 
 const $ = (id) => document.getElementById(id)
 
@@ -113,6 +113,7 @@ for (const slider of Object.values(sliders)) {
 
 function newGame() {
   game = createGame()
+  $('share-text').hidden = true
   isNewBest = false
   // start the sliders in the middle again
   for (const slider of Object.values(sliders)) slider.value = 128
@@ -135,3 +136,22 @@ for (const button of document.querySelectorAll('.mode')) {
 }
 
 render()
+
+// copy a short text version of the result, e.g. to paste in a chat
+$('share').addEventListener('click', async () => {
+  const button = $('share')
+  const text = shareText(game, mode)
+  try {
+    await navigator.clipboard.writeText(text)
+    button.textContent = '✅ Copied!'
+  } catch {
+    // some browsers block the clipboard: show the text selected so it can be copied by hand
+    const box = $('share-text')
+    box.value = text
+    box.hidden = false
+    box.focus()
+    box.select()
+    button.textContent = '👇 Copy it below'
+  }
+  setTimeout(() => (button.textContent = '📋 Copy result'), 2000)
+})

@@ -1,6 +1,17 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { scoreFor, verdict, createGame, currentTarget, submitGuess, nextRound, totalScore, maxScore, isLastRound } from '../js/game.js'
+import {
+  scoreFor,
+  verdict,
+  createGame,
+  currentTarget,
+  submitGuess,
+  nextRound,
+  totalScore,
+  maxScore,
+  isLastRound,
+  shareText,
+} from '../js/game.js'
 
 // a "random" function that always returns the same numbers, so tests are repeatable
 function fixedRandom(values) {
@@ -74,6 +85,15 @@ test('plays all rounds and adds up the score', () => {
 
   assert.equal(game.phase, 'finished')
   assert.equal(totalScore(game), 300)
+})
+
+test('shareText shows the score and a square per round', () => {
+  const game = {
+    targets: [{}, {}, {}],
+    results: [{ score: 100 }, { score: 70 }, { score: 20 }],
+  }
+  assert.equal(shareText(game, 'normal'), 'ChromaMix (Normal) 190/300\n🟩🟨🟥')
+  assert.match(shareText(game, 'blind'), /\(Blind\)/)
 })
 
 test('nextRound does nothing before guessing', () => {

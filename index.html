@@ -73,7 +73,11 @@
       <p id="summary-verdict" class="result-verdict"></p>
       <p id="summary-best" class="summary-best"></p>
       <ol id="summary-rounds" class="summary-rounds"></ol>
-      <button id="play-again" class="btn primary">🔁 Play again</button>
+      <div class="summary-buttons">
+        <button id="play-again" class="btn primary">🔁 Play again</button>
+        <button id="share" class="btn secondary">📋 Copy result</button>
+      </div>
+      <textarea id="share-text" class="share-text" readonly rows="2" hidden aria-label="Your result, ready to copy"></textarea>
     </section>
   </main>
 
