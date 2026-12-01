@@ -13,6 +13,12 @@
     <header class="top">
       <h1>🎨 Chroma<span>Mix</span></h1>
       <p class="tagline">Mix the sliders to match the color. How good is your eye?</p>
+      <div class="modes" role="radiogroup" aria-label="Game mode">
+        <button class="mode" data-mode="normal" role="radio" aria-checked="true">Normal</button>
+        <button class="mode" data-mode="blind" role="radio" aria-checked="false" title="Your mix stays hidden until you lock it in">
+          🙈 Blind
+        </button>
+      </div>
     </header>
 
     <div class="status">
@@ -27,7 +33,7 @@
         <figcaption>Target</figcaption>
       </figure>
       <figure class="swatch-box">
-        <div id="player-swatch" class="swatch"></div>
+        <div id="player-swatch" class="swatch"><span class="hidden-mark" aria-hidden="true">?</span></div>
         <figcaption>Your mix</figcaption>
       </figure>
     </section>

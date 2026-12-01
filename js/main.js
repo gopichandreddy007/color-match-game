@@ -14,7 +14,8 @@ const slidersBox = document.querySelector('.sliders')
 const gameBox = document.querySelector('.game')
 
 let game = createGame()
-let mode = 'normal'
+// remember the last mode the player chose
+let mode = localStorage.getItem('chromamix-mode') === 'blind' ? 'blind' : 'normal'
 let isNewBest = false
 
 function readSliders() {
@@ -65,6 +66,11 @@ function render() {
   }
 
   const revealed = game.phase === 'revealed'
+  gameBox.classList.toggle('blind', mode === 'blind')
+  gameBox.classList.toggle('revealed', revealed)
+  for (const button of document.querySelectorAll('.mode')) {
+    button.setAttribute('aria-checked', String(button.dataset.mode === mode))
+  }
   targetSwatch.style.backgroundColor = toCss(currentTarget(game))
   $('round-text').textContent = `Round ${game.index + 1} / ${game.targets.length}`
   $('score-text').textContent = `Score: ${totalScore(game)} / ${maxScore(game)}`
@@ -105,12 +111,27 @@ for (const slider of Object.values(sliders)) {
   slider.addEventListener('input', updatePlayerColor)
 }
 
-$('play-again').addEventListener('click', () => {
+function newGame() {
   game = createGame()
+  isNewBest = false
   // start the sliders in the middle again
   for (const slider of Object.values(sliders)) slider.value = 128
   render()
+}
+
+$('play-again').addEventListener('click', () => {
+  newGame()
   actionBtn.focus()
 })
+
+// switching mode starts a new game, so scores stay fair
+for (const button of document.querySelectorAll('.mode')) {
+  button.addEventListener('click', () => {
+    if (button.dataset.mode === mode) return
+    mode = button.dataset.mode
+    localStorage.setItem('chromamix-mode', mode)
+    newGame()
+  })
+}
 
 render()
