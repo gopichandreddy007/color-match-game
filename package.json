@@ -1,0 +1,12 @@
+{
+  "name": "color-match-game",
+  "version": "1.0.0",
+  "description": "ChromaMix: mix red, green and blue to match the target color",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "npx serve ."
+  },
+  "license": "MIT"
+}
