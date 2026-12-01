@@ -265,3 +265,76 @@ body {
     opacity: 1;
   }
 }
+
+/* ---------- final summary ---------- */
+.summary {
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 18px;
+  animation: pop 0.25s ease-out;
+}
+
+.summary[hidden] {
+  display: none;
+}
+
+.summary h2 {
+  font-size: 22px;
+}
+
+.summary-total {
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-top: 6px;
+  line-height: 1.1;
+}
+
+.summary-total small {
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.summary-rounds {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.summary-rounds li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* each round: the target on top, your mix below */
+.pair {
+  width: 100%;
+  aspect-ratio: 1 / 1.4;
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.pair-points {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* hide the playing area when the game is over */
+.game.finished .status,
+.game.finished .swatches,
+.game.finished .sliders,
+.game.finished .result,
+.game.finished #action-btn {
+  display: none;
+}

@@ -10,6 +10,7 @@ const playerSwatch = $('player-swatch')
 const actionBtn = $('action-btn')
 const resultBox = $('result')
 const slidersBox = document.querySelector('.sliders')
+const gameBox = document.querySelector('.game')
 
 let game = createGame()
 
@@ -24,7 +25,37 @@ function updatePlayerColor() {
   for (const key of ['r', 'g', 'b']) outputs[key].textContent = color[key]
 }
 
+// the end screen: total score and a small target/yours pair for every round
+function renderSummary() {
+  const total = totalScore(game)
+  $('summary-total').textContent = total
+  $('summary-verdict').textContent = verdict(Math.round(total / game.targets.length))
+
+  const list = $('summary-rounds')
+  list.innerHTML = ''
+  game.results.forEach((result, i) => {
+    const item = document.createElement('li')
+    item.innerHTML = `
+      <span>R${i + 1}</span>
+      <div class="pair" title="Target ${toCss(result.target)}, yours ${toCss(result.guess)}">
+        <div style="background:${toCss(result.target)}"></div>
+        <div style="background:${toCss(result.guess)}"></div>
+      </div>
+      <span class="pair-points">${result.score}</span>`
+    list.appendChild(item)
+  })
+}
+
 function render() {
+  const finished = game.phase === 'finished'
+  gameBox.classList.toggle('finished', finished)
+  $('summary').hidden = !finished
+  if (finished) {
+    renderSummary()
+    $('play-again').focus()
+    return
+  }
+
   const revealed = game.phase === 'revealed'
   targetSwatch.style.backgroundColor = toCss(currentTarget(game))
   $('round-text').textContent = `Round ${game.index + 1} / ${game.targets.length}`
@@ -61,5 +92,13 @@ actionBtn.addEventListener('click', () => {
 for (const slider of Object.values(sliders)) {
   slider.addEventListener('input', updatePlayerColor)
 }
+
+$('play-again').addEventListener('click', () => {
+  game = createGame()
+  // start the sliders in the middle again
+  for (const slider of Object.values(sliders)) slider.value = 128
+  render()
+  actionBtn.focus()
+})
 
 render()

@@ -59,6 +59,14 @@
     </section>
 
     <button id="action-btn" class="btn primary">Lock it in</button>
+
+    <section id="summary" class="summary" hidden aria-live="polite">
+      <h2>Game over!</h2>
+      <p class="summary-total"><span id="summary-total">0</span><small> / 500</small></p>
+      <p id="summary-verdict" class="result-verdict"></p>
+      <ol id="summary-rounds" class="summary-rounds"></ol>
+      <button id="play-again" class="btn primary">🔁 Play again</button>
+    </section>
   </main>
 
   <script type="module" src="js/main.js"></script>
