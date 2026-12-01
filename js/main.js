@@ -1,4 +1,5 @@
 import { toCss } from './color.js'
+import { loadBest, saveIfBest } from './best.js'
 import { createGame, currentTarget, totalScore, maxScore, submitGuess, nextRound, verdict, isLastRound } from './game.js'
 
 const $ = (id) => document.getElementById(id)
@@ -13,6 +14,8 @@ const slidersBox = document.querySelector('.sliders')
 const gameBox = document.querySelector('.game')
 
 let game = createGame()
+let mode = 'normal'
+let isNewBest = false
 
 function readSliders() {
   return { r: Number(sliders.r.value), g: Number(sliders.g.value), b: Number(sliders.b.value) }
@@ -30,6 +33,11 @@ function renderSummary() {
   const total = totalScore(game)
   $('summary-total').textContent = total
   $('summary-verdict').textContent = verdict(Math.round(total / game.targets.length))
+
+  const best = loadBest(localStorage)[mode]
+  const bestText = $('summary-best')
+  bestText.textContent = isNewBest ? '⭐ New best score!' : `Your best: ${best} / ${maxScore(game)}`
+  bestText.classList.toggle('new', isNewBest)
 
   const list = $('summary-rounds')
   list.innerHTML = ''
@@ -60,6 +68,8 @@ function render() {
   targetSwatch.style.backgroundColor = toCss(currentTarget(game))
   $('round-text').textContent = `Round ${game.index + 1} / ${game.targets.length}`
   $('score-text').textContent = `Score: ${totalScore(game)} / ${maxScore(game)}`
+  const best = loadBest(localStorage)[mode]
+  $('best-text').textContent = best !== undefined ? `Best: ${best}` : ''
 
   // lock the sliders while the result is shown
   for (const slider of Object.values(sliders)) slider.disabled = revealed
@@ -85,6 +95,8 @@ actionBtn.addEventListener('click', () => {
     game = submitGuess(game, readSliders())
   } else if (game.phase === 'revealed') {
     game = nextRound(game)
+    // save the best score once, when the game ends
+    if (game.phase === 'finished') isNewBest = saveIfBest(localStorage, mode, totalScore(game))
   }
   render()
 })
