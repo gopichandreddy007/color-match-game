@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChromaMix - Color Matching Game</title>
+  <meta name="description" content="Mix red, green and blue to match the target color. How good is your eye for color?">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header class="top">
+      <h1>🎨 Chroma<span>Mix</span></h1>
+      <p class="tagline">Mix the sliders to match the color. How good is your eye?</p>
+    </header>
+
+    <div class="status">
+      <span id="round-text">Round 1 / 5</span>
+      <span id="score-text">Score: 0</span>
+    </div>
+
+    <section class="swatches">
+      <figure class="swatch-box">
+        <div id="target-swatch" class="swatch"></div>
+        <figcaption>Target</figcaption>
+      </figure>
+      <figure class="swatch-box">
+        <div id="player-swatch" class="swatch"></div>
+        <figcaption>Your mix</figcaption>
+      </figure>
+    </section>
+
+    <section class="sliders">
+      <label class="slider red">
+        <span>R</span>
+        <input type="range" id="red" min="0" max="255" value="128">
+        <output for="red" id="red-value">128</output>
+      </label>
+      <label class="slider green">
+        <span>G</span>
+        <input type="range" id="green" min="0" max="255" value="128">
+        <output for="green" id="green-value">128</output>
+      </label>
+      <label class="slider blue">
+        <span>B</span>
+        <input type="range" id="blue" min="0" max="255" value="128">
+        <output for="blue" id="blue-value">128</output>
+      </label>
+    </section>
+
+    <button id="action-btn" class="btn primary">Lock it in</button>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
